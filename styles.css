@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700;800&display=swap');
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --orange: #ff6b00;
+  --bg: #121212;
+  --danger: #ff4d4d;
+  --success: #00ff9d;
+  --border-width: 4px;
+  --brutal-shadow: 8px 8px 0px 0px var(--black);
+  --brutal-shadow-hover: 4px 4px 0px 0px var(--black);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--black) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--white);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  line-height: 1.4;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 4rem;
+  transform: rotate(-1deg);
+}
+
+header h1 {
+  font-size: clamp(3rem, 10vw, 5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  background: var(--orange);
+  color: var(--black);
+  display: inline-block;
+  padding: 0.5rem 2rem;
+  border: var(--border-width) solid var(--black);
+  box-shadow: 12px 12px 0px 0px var(--white);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 900px) {
+  main {
+    grid-template-columns: 400px 1fr;
+    gap: 4rem;
+  }
+}
+
+.left-panel, .right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+section {
+  background: var(--white);
+  color: var(--black);
+  padding: 2rem;
+  border: var(--border-width) solid var(--black);
+  box-shadow: var(--brutal-shadow);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+section:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 12px 12px 0px 0px var(--orange);
+}
+
+h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: underline thickness(4px);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+input[type="text"],
+input[type="number"] {
+  background: var(--white);
+  border: var(--border-width) solid var(--black);
+  padding: 1rem;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  width: 100%;
+}
+
+input:focus {
+  outline: none;
+  background: #fdf2e9;
+  box-shadow: 4px 4px 0px 0px var(--orange);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: var(--border-width) dashed var(--black);
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 2rem;
+  height: 2rem;
+  accent-color: var(--orange);
+  cursor: pointer;
+  border: var(--border-width) solid var(--black);
+}
+
+button[type="submit"] {
+  background: var(--orange);
+  color: var(--black);
+  border: var(--border-width) solid var(--black);
+  padding: 1.2rem;
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 6px 6px 0px 0px var(--black);
+}
+
+button[type="submit"]:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px var(--black);
+}
+
+button[type="submit"]:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px var(--black);
+}
+
+/* Book Lists */
+#incompleteBookList, #completeBookList {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+div[data-testid="bookItem"] {
+  background: var(--white);
+  padding: 1.5rem;
+  border: var(--border-width) solid var(--black);
+  box-shadow: 6px 6px 0px 0px var(--black);
+  transition: all 0.2s;
+}
+
+div[data-testid="bookItem"]:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0px 0px var(--orange);
+}
+
+div[data-testid="bookItem"] h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--black);
+  padding-bottom: 0.5rem;
+}
+
+div[data-testid="bookItem"] p {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+div[data-testid="bookItem"] .action-buttons {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.action-buttons button {
+  padding: 0.8rem;
+  border: 3px solid var(--black);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 3px 3px 0px 0px var(--black);
+}
+
+.action-buttons button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px var(--black);
+}
+
+button[data-testid="bookItemIsCompleteButton"] {
+  grid-column: span 2;
+  background: var(--orange);
+}
+
+button[data-testid="bookItemDeleteButton"] {
+  background: var(--danger);
+}
+
+button[data-testid="bookItemEditButton"] {
+  background: #eee;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  border: 4px dashed var(--black);
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 15px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--orange);
+  border: 3px solid var(--black);
+}
+
+/* Modal System */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.modal-overlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal {
+  background: var(--white);
+  border: var(--border-width) solid var(--black);
+  box-shadow: 12px 12px 0px 0px var(--orange);
+  width: 90%;
+  max-width: 500px;
+  padding: 2.5rem;
+  position: relative;
+  transform: translateY(20px);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal {
+  transform: translateY(0);
+}
+
+.modal h2 {
+  margin-bottom: 1.5rem;
+  border-bottom: 4px solid var(--black);
+  padding-bottom: 0.5rem;
+  color: var(--black);
+}
+
+.modal p {
+  font-weight: 600;
+  margin-bottom: 2rem;
+  font-size: 1.2rem;
+  color: var(--black);
+}
+
+.modal-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.modal-footer button {
+  padding: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  border: 3px solid var(--black);
+  cursor: pointer;
+  box-shadow: 4px 4px 0px 0px var(--black);
+  transition: all 0.1s;
+}
+
+.modal-footer button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px var(--black);
+}
+
+.btn-confirm { background: var(--orange); color: var(--black); }
+.btn-cancel { background: #eee; color: var(--black); }
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.modal-form label {
+  color: var(--black);
+}
+
+.modal-form input {
+  border: 3px solid var(--black);
+  padding: 0.8rem;
+  font-family: inherit;
+  font-weight: 600;
+}
+
